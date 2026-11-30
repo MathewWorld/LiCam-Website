@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LiCam | About</title>
+  <meta name="description" content="LiCam is a handheld depth camera and companion mobile app for capturing, editing, and sharing depth photos.">
+  <link rel="icon" href="images/icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html"><img src="images/icon.png" alt="">LiCam</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">About</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="tutorial.html">Tutorial</a></li>
+        <li><a href="team.html">Team</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div>
+      <h1>See the world in depth.</h1>
+      <p class="lead">
+        LiCam is a handheld depth camera paired with a mobile app. Instead of a normal
+        photo, it captures how far away everything in the scene is, then lets you view,
+        edit, and share those depth photos from your phone.
+      </p>
+      <p>
+        <a class="button" href="download.html">Get the app</a>
+        <a class="button secondary" href="tutorial.html">How to use it</a>
+      </p>
+    </div>
+    <!-- TODO: replace with a photo of the LiCam device or a depth photo, e.g.
+         <img src="images/hero.png" alt="A depth photo captured with LiCam"> -->
+    <div class="placeholder wide">Photo of the LiCam device or a sample depth photo</div>
+  </section>
+
+  <h2>The problem</h2>
+  <p>
+    Depth sensing used to require specialized lab equipment and desktop software.
+    Phones that can measure depth keep that data locked inside their own camera apps.
+    LiCam makes depth capture <strong>portable, approachable, and creative</strong>: point the camera,
+    take a depth photo, and immediately explore it on your phone. You can recolor it with gradients,
+    crop and annotate it, view it in 3D, and share it with others.
+  </p>
+  <p class="todo">TODO (team): adjust this paragraph so it matches how you pitch the project.</p>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li class="card">
+      <h3>Capture</h3>
+      <p>A Raspberry Pi drives a Kinect 360 depth camera and records 640&times;480 depth frames, measuring the distance to every pixel in millimeters.</p>
+    </li>
+    <li class="card">
+      <h3>Transfer</h3>
+      <p>The device sends each photo to the phone over Bluetooth Low Energy using a custom chunked protocol. Frames are compressed with zlib to keep transfers fast.</p>
+    </li>
+    <li class="card">
+      <h3>Edit &amp; view</h3>
+      <p>The app decodes the depth data and renders it on the GPU. You can apply color gradients, crop, rotate, mark up, caption, or explore the photo as a 3D point cloud.</p>
+    </li>
+    <li class="card">
+      <h3>Store &amp; share</h3>
+      <p>Photos sync to your account in the cloud, so your gallery follows you. Export any photo as an image to share it anywhere.</p>
+    </li>
+  </ol>
+
+  <!-- TODO: optional architecture diagram, e.g. <img src="images/architecture.png" alt="LiCam system diagram"> -->
+  <div class="placeholder wide" style="margin-top:16px">Optional: system diagram (Kinect &rarr; Raspberry Pi &rarr; Bluetooth &rarr; phone app &rarr; Supabase cloud)</div>
+
+  <h2>Features</h2>
+  <div class="grid">
+    <div class="card"><h3>Depth gallery</h3><p>Browse, favorite, and organize every capture, synced to your account.</p></div>
+    <div class="card"><h3>Color gradients</h3><p>Map depth to color with built-in presets or a custom two-color gradient.</p></div>
+    <div class="card"><h3>Editing tools</h3><p>Crop, rotate, mirror, mark up, and caption photos. Edits are non-destructive, so the original is always kept.</p></div>
+    <div class="card"><h3>3D view</h3><p>Turn any depth photo into a point cloud you can rotate and explore.</p></div>
+    <div class="card"><h3>Accounts</h3><p>Sign in with email or Google, choose a profile picture from your captures, and customize the app's theme.</p></div>
+    <div class="card"><h3>Sharing</h3><p>Export a photo as a PNG, rendered exactly as it looks in the app, and share it anywhere.</p></div>
+  </div>
+
+  <h2>Screenshots</h2>
+  <!-- TODO: replace each placeholder with <img src="images/screen-*.png" alt="..."> -->
+  <div class="grid">
+    <div class="placeholder phone">Screenshot: gallery</div>
+    <div class="placeholder phone">Screenshot: editing a photo</div>
+    <div class="placeholder phone">Screenshot: 3D view</div>
+  </div>
+
+  <h2>Built with</h2>
+  <ul class="tag-list">
+    <li>React Native</li>
+    <li>Expo</li>
+    <li>TypeScript</li>
+    <li>Skia (GPU rendering)</li>
+    <li>Three.js</li>
+    <li>Bluetooth Low Energy</li>
+    <li>Supabase (Postgres, Auth, Storage)</li>
+    <li>Raspberry Pi</li>
+    <li>Kinect 360</li>
+    <li>Python</li>
+    <li>GitLab CI/CD</li>
+  </ul>
+
+  <p style="margin-top:32px">
+    LiCam is a senior capstone project in the Kahlert School of Computing at the University of Utah (CS 4500, Fall 2026).
+    Meet the <a href="team.html">team behind it</a>.
+  </p>
+
+</main>
+
+<footer>LiCam &middot; University of Utah Senior Capstone &middot; Fall 2026</footer>
+
+</body>
+</html>
